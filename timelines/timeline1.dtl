@@ -1,14 +1,80 @@
-[background arg="res://bgnd/Gemini_Generated_Image_fj4subfj4subfj4s.jpeg" fade="0.0"]
+# Flujo principal: bienvenida, tutorial, menú de historias y cierre.
+# Cada historia (H1..H5) termina con "jump timeline1/fin_historia".
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla center [animation="Fade In Up"]
+uvardilla: ¡Hola! Bienvenido. Soy Uvardilla.
+uvardilla: Esta es una herramienta para aprender a prevenir el phishing de una forma divertida.
+uvardilla: Vas a acompañar a una familia del Valle en cinco situaciones de la vida diaria donde alguien intenta engañarlos.
+uvardilla: ¿Quieres ver el tutorial antes de empezar?
+- Ver el tutorial
+	jump tutorial
+- Ya he jugado antes
+	jump menu
+
+label tutorial
+[background arg="res://bgnd/Gemini_Generated_Image_fj4subfj4subfj4s.jpeg" fade="0.5"]
+uvardilla: ¡Perfecto! Así funciona.
+uvardilla: Avanza el diálogo con clic, la barra espaciadora o Enter.
+[background arg="res://bgnd/Gemini_Generated_Image_jrfxr5jrfxr5jrfx.jpeg" fade="0.5"]
+uvardilla: En cada historia, un integrante de la familia recibe un mensaje, un correo o una llamada.
+uvardilla: Tú decides qué hace. Cada decisión cambia el camino de la historia.
+[background arg="res://bgnd/Gemini_Generated_Image_k89w0dk89w0dk89w.jpeg" fade="0.5"]
+uvardilla: Hay tres tipos de final:
+uvardilla: [color=#4caf50][b]Seguro[/b][/color]: detectas el engaño y no entregas nada.
+uvardilla: [color=#f5c242][b]Recuperado[/b][/color]: caes, pero reaccionas a tiempo y limitas el daño.
+uvardilla: [color=#e53935][b]Comprometido[/b][/color]: el ataque logra su objetivo.
+uvardilla: Al terminar cada historia te explico qué pasó, qué señales había y qué conviene hacer en la vida real.
+leave uvardilla
+[background arg="res://bgnd/univ.jpeg" fade="0.5"]
+Esta es la familia Cardona Ríos, de Tuluá.
+join hernan left
+join marta right
+hernan: Yo soy Hernán, pensionado. Lo mío es el fútbol y la siesta del sábado.
+marta: Y yo Marta Lucía, docente pensionada. Los domingos cocino para todos.
+leave --All--
+join diana leftmost
+join andres left
+join julian center
+join sofia right
+diana: Diana Carolina, la mayor. Trabajo en contabilidad.
+andres: Andrés. Vivo en Cali con mi novia, Camila.
+julian: Julián, estudiante de contaduría y del gimnasio.
+sofia: ¡Y Sofía, la menor! Estudio diseño.
+leave --All--
 join uvardilla center
-hi, welcome
-this is a tool for learning about cibersec in a fun way
-well start your tutorial soon
-have fun!
-- ver tutorial | [if true == true]
-	[background arg="res://bgnd/Gemini_Generated_Image_jrfxr5jrfxr5jrfx.jpeg" fade="0.0"]
-	leave uvardilla
-	[wait_input]
-- ya he jugado antes
-	[background arg="res://bgnd/Gemini_Generated_Image_k89w0dk89w0dk89w.jpeg" fade="0.0"]
-	leave uvardilla
-	[wait_input]
+uvardilla: En cada historia vas a ver a los demás integrantes de la familia, aunque el engaño le llegue a uno solo.
+jump menu
+
+label menu
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.5"]
+join uvardilla center
+uvardilla: ¿Qué historia quieres jugar?
+- Historia 1 · Sancocho de domingo (Marta Lucía)
+	jump H1/
+- Historia 2 · Entre series (Julián)
+	jump H2/
+- Historia 3 · Lunes de cierre (Diana Carolina)
+	jump H3/
+- Historia 4 · Siesta interrumpida (Don Hernán)
+	jump H4/
+- Historia 5 · Noche de festival (Sofía)
+	jump H5/
+- Salir
+	jump salir
+
+label fin_historia
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.5"]
+join uvardilla center
+uvardilla: Recuerda: verifica por otro canal, desconfía de la urgencia y nunca entregues códigos ni contraseñas.
+uvardilla: ¿Qué quieres hacer ahora?
+- Jugar otra historia (o probar otro camino)
+	jump menu
+- Salir
+	jump salir
+
+label salir
+uvardilla: ¡Gracias por jugar! Cuida tus datos y los de tu familia.
+leave uvardilla [animation="Fade Out"]
+[end_timeline]

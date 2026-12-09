@@ -1,0 +1,161 @@
+# Historia 4 — "Siesta interrumpida" (docs/historias_base.md, sección 4)
+# Protagonista: Don Hernán. Personaje de la historia: Valentina (sobrina). Extras: Marta, Julián, Sofía, Andrés.
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla left [animation="Fade In Up"]
+uvardilla: Vamos a ver la historia de Don Hernán\: "Siesta interrumpida".
+uvardilla: Hernán Cardona, 67 años, pensionado. Tiene su cuenta de ahorros y su tarjeta en Banco Andino.
+uvardilla: Hoy está de visita su sobrina Valentina, de 17, la hija de Gloria.
+leave uvardilla [animation="Fade Out"]
+[background arg="res://bgnd/H4/sala.png" fade="0.5"]
+Sábado, 3:15 p.m. Don Hernán está en el sofá, medio dormido. El Deportivo va ganando uno a cero.
+join marta right
+marta: Hernán, me voy para la galería con Julián a hacer el mercado. Ahorita volvemos.
+join julian rightmost
+julian: Pa, no se vaya a dormir que el segundo tiempo está bueno.
+leave julian
+leave marta
+join hernan left
+join valentina right
+valentina: Tío, ¿me presta el wifi? Tengo que entregar una tarea de química.
+hernan: Claro, mija, la clave está pegada en la nevera.
+Suena el celular de Don Hernán: un número fijo que empieza por 601.
+natalia: Buenas tardes, ¿hablo con el señor Hernán Cardona? Le habla Natalia Gómez, del Departamento de Seguridad de Banco Andino.
+natalia: Detectamos una compra sospechosa por $2.350.000 en un almacén de Bogotá con su tarjeta terminada en 4417. ¿Usted reconoce esta compra?
+
+label D1
+Don Hernán se sienta de golpe. Esa sí es su tarjeta.
+- "¡No, yo no he comprado nada!" Sigue la conversación para que lo ayuden.
+	jump D2A
+- "Déjeme yo llamo al banco", y cuelga.
+	jump D2B
+- "¿Y cómo sé que usted es del banco?"
+	natalia: Claro, señor. Usted es Hernán Cardona, su cédula termina en 3381 y vive en la Carrera 27 de Tuluá, ¿cierto?
+	hernan: [i]Pues sí... sabe todo. Tiene que ser del banco.[/i]
+	jump D2A
+
+label D2A
+natalia: Tranquilo, don Hernán, la vamos a bloquear. Le va a llegar un código por mensaje; me lo dicta para confirmar que es usted y anular la compra. Rápido, por favor, que se está procesando.
+Llega el SMS real.
+sms_banco: Su código para autorizar TRANSFERENCIA por $2.350.000 es 583920. No lo comparta con nadie, ni siquiera con funcionarios del banco.
+- Le dicta el código.
+	jump D3A
+- Se pone las gafas y lee el mensaje completo: dice "autorizar transferencia" y "no lo comparta". Cuelga.
+	jump F3
+- Le pasa el celular a Valentina: "Mija, ayúdeme con esto que yo no entiendo".
+	jump F2
+
+label D2B
+Don Hernán colgó, pero sigue nervioso. Tiene dos opciones a mano.
+- Devuelve la llamada al número que lo acaba de llamar.
+	jump D3C
+- Busca su tarjeta y llama a la línea que aparece al reverso.
+	jump F1
+
+label D3A
+natalia: Perfecto, don Hernán, la compra quedó bloqueada. Ahora, para proteger su cuenta, le voy a enviar un enlace para que instale Andino Seguro, nuestra app de protección.
+natalia: Cuando la abra, acepte todos los permisos y me lee el número que le aparece.
+- Instala la app y acepta todos los permisos.
+	jump F5
+- "El banco no me haría instalar nada por un enlace." Cuelga y llama a la línea del reverso de la tarjeta.
+	jump D4
+
+label D3C
+natalia: Banco Andino, buenas tardes.
+Es la misma voz de Natalia.
+natalia: Don Hernán, se cortó la llamada. Le acaba de llegar el código, díctemelo rápido antes de que se procese la compra.
+- Le dicta el código.
+	jump F6
+- Reconoce la voz, cuelga y llama a la línea del reverso de la tarjeta.
+	jump F1
+
+label D4
+asesora: Señor Hernán, le informo que hace cinco minutos salió una transferencia de $2.350.000 a una cuenta de otra entidad, autorizada con el código.
+- Pide bloquear de inmediato todos sus productos, reporta el fraude, cambia sus claves y esa misma tarde pone la denuncia.
+	jump F4
+- "Ya qué, el lunes voy a la oficina." Cuelga sin bloquear nada más.
+	jump F6
+
+label F1
+asesora: Señor Hernán, no existe ninguna compra con su tarjeta y el banco no lo llamó. Es un fraude muy común: no le conteste más a ese número.
+hernan: ¡Bendito sea mi Dios!
+Don Hernán vuelve al partido justo para el segundo gol.
+valentina: ¡Goool! Tío, ¿ve? Se lo iba a perder.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "La línea del reverso"[/b][/color]
+uvardilla: Qué hiciste bien: colgaste y llamaste tú mismo al número oficial, el del reverso de la tarjeta.
+uvardilla: Señales que había: llamada que no pediste, tono de alarma y presión.
+uvardilla: En la vida real: si alguien dice ser del banco, cuelga y llama tú a la línea oficial. Nunca devuelvas la llamada al número que te llamó: puede ser del mismo estafador.
+jump timeline1/fin_historia
+
+label F2
+Valentina escucha diez segundos y cuelga.
+valentina: Tío, mire, aquí dice que no lo comparta con nadie. El banco nunca le pide eso.
+Juntos llaman a la línea oficial, que confirma que fue un intento de fraude.
+join sofia center
+sofia: (Bajando las escaleras, medio dormida) ¿Qué pasó? ¿Por qué tanto alboroto?
+hernan: Que su prima me acaba de salvar la pensión, mija.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Valentina al rescate"[/b][/color]
+uvardilla: Qué hiciste bien: pediste ayuda a alguien de confianza en lugar de decidir bajo presión.
+uvardilla: Lo importante: los estafadores buscan que la víctima actúe sola y rápido; una segunda opinión rompe el engaño.
+uvardilla: En la vida real: ante cualquier llamada que te pida códigos o claves, cuelga y consulta con alguien de confianza o con la línea oficial.
+jump timeline1/fin_historia
+
+label F3
+Don Hernán cuelga. Al leer con calma, entiende que el código era para autorizar una transferencia, no para bloquearla.
+Llama a la línea oficial para reportar el intento.
+hernan: Valentina, mija, casi me roban. Y la muchacha sabía hasta mi cédula.
+valentina: Eso lo sacan de filtraciones, tío. No quiere decir que sea del banco.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "El mensaje lo decía"[/b][/color]
+uvardilla: Qué hiciste bien: leíste el mensaje completo; el propio banco te advertía que no lo compartieras.
+uvardilla: Lo importante: que la persona sepa tu nombre, tu cédula o los últimos dígitos de tu tarjeta no prueba nada: esos datos circulan por filtraciones.
+uvardilla: En la vida real: un código OTP solo se usa para algo que tú estás haciendo. Si alguien te lo pide, es fraude.
+jump timeline1/fin_historia
+
+label F4
+asesora: Ya bloqueamos todos sus productos y abrimos una investigación. Gracias al reporte rápido frenamos un segundo intento de transferencia.
+La plata de la primera transferencia queda en proceso de reclamación. Don Hernán pone la denuncia esa misma tarde.
+join marta right
+marta: Ay, Hernán, ¿y por qué no me llamó? Venga, le contamos a los muchachos en el grupo para que nadie más caiga.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Bloqueo inmediato"[/b][/color]
+uvardilla: Qué pasó: entregaste el código, pero desconfiaste a tiempo de la app y llamaste al canal oficial.
+uvardilla: Lo importante: cada minuto cuenta; reportar rápido evita nuevos movimientos y ayuda en el reclamo.
+uvardilla: En la vida real: 1) llama a la línea oficial; 2) pide bloquear todos los productos; 3) cambia tus claves; 4) pon la denuncia; 5) guarda el registro de la llamada y del SMS.
+jump timeline1/fin_historia
+
+label F5
+La app Andino Seguro era una herramienta de control remoto.
+natalia: No cuelgue, don Hernán, ya casi terminamos...
+Mientras tanto, "Natalia" ve todo lo que aparece en la pantalla y entra a la app del banco.
+La cuenta de ahorros donde llega la pensión queda en cero.
+join marta right
+join julian rightmost
+marta: ¿Hernán? ¿Qué pasó? Está pálido.
+julian: Pa, eso no era del banco. Apague los datos ya, yo llamo al banco desde mi celular.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "El control remoto"[/b][/color]
+uvardilla: Qué pasó: al instalar una app desde un enlace y darle todos los permisos, le entregaste al atacante el control de tu celular.
+uvardilla: Dónde se pudo evitar: colgando y llamando a la línea oficial, leyendo el SMS y ante el pedido de instalar algo.
+uvardilla: En la vida real: el banco nunca pide instalar apps por enlace ni por llamada. Si lo hiciste, apaga los datos, desinstala la app, llama al banco desde otro teléfono, bloquea todo y pon la denuncia.
+jump timeline1/fin_historia
+
+label F6
+Cuando Don Hernán finalmente reporta, ya salieron más transferencias.
+Recuperar la plata será un proceso largo e incierto.
+join andres right
+andres: (Por videollamada) Pa, ¿por qué no bloqueó todo apenas supo? Esa línea funciona las 24 horas.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "Tarde para reaccionar"[/b][/color]
+uvardilla: Qué pasó: el código entregado autorizó la transferencia, y la demora en reportar le dio más tiempo al atacante.
+uvardilla: Dónde se pudo evitar: no devolviendo la llamada al mismo número, no dictando el código y bloqueando los productos apenas supo del fraude.
+uvardilla: En la vida real: un fraude bancario se reporta en el mismo momento, por la línea oficial que funciona las 24 horas, sin esperar a ir a una oficina.
+jump timeline1/fin_historia

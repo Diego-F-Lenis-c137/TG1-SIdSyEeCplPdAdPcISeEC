@@ -1,0 +1,146 @@
+# Historia 2 — "Entre series" (docs/historias_base.md, sección 2)
+# Protagonista: Julián. Extras: Sofía, Hernán, Marta, Diana. Personaje de la historia: Sara.
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla left [animation="Fade In Up"]
+uvardilla: Vamos a ver la historia de Julián\: "Entre series".
+uvardilla: Julián Cardona, 23 años, está en último semestre de contaduría.
+uvardilla: Hace cinco días compró unos audífonos en TecnoMarket y los está esperando.
+leave uvardilla [animation="Fade Out"]
+[background arg="res://bgnd/H2/gimnasio.png" fade="0.5"]
+Martes, 6:30 p.m. Julián termina su tercera serie de sentadillas.
+join julian left
+join sara right
+sara: ¡Eso, parce! Una más y descansamos.
+julian: Ya no siento las piernas. Dos minuticos.
+join sofia center
+sofia: Juli, yo termino en la elíptica en veinte minutos. ¿Me espera para irnos juntos?
+julian: Listo, Sofi.
+leave sofia
+Julián se sienta en el banco y revisa el celular.
+sms_condor: ENVIOS CONDOR: Su paquete #CO48213 no pudo ser entregado por direccion incompleta. Actualice y pague $3.900 de reenvio aqui: envios-condor.co-entrega.info/act
+sms_condor: Si no actualiza en 12h sera devuelto al remitente.
+julian: [i]Ah, deben ser los audífonos.[/i]
+
+label D1
+- Abre el enlace ahí mismo, entre series.
+	jump D2A
+- Abre la app de TecnoMarket para ver el estado de su pedido.
+	jump D2B
+- Le muestra el SMS a Sara, su compañera de entreno.
+	jump F2
+
+label D2A
+La página tiene el logo y los colores de Envíos Cóndor. Pide nombre completo, dirección, ciudad y celular para "reprogramar la entrega".
+Arriba, en la barra del navegador, se ve: envios-condor.co-entrega.info/act
+- Llena el formulario y da clic en "Continuar".
+	jump D3A
+- Se fija en la dirección de la página: no es el sitio oficial de Envíos Cóndor. Cierra la pestaña.
+	jump F3
+
+label D2B
+En la app de TecnoMarket, el pedido aparece "En reparto, entrega estimada: hoy", con la guía de una transportadora y sin ninguna novedad.
+- Concluye que el SMS es falso, lo reporta como spam y lo borra.
+	jump F1
+- Piensa "de pronto es otro paquete" y abre el enlace igual. Llena el formulario sin pensarlo mucho.
+	jump D3A
+
+label D3A
+La siguiente pantalla dice: "Para completar el reenvío, pague $3.900". Pide número de tarjeta, fecha de vencimiento y CVV.
+- Son solo $3.900: ingresa los datos de su tarjeta débito.
+	jump D4
+- Duda: "¿Para $3.900 me piden todo esto?". Cierra la página sin pagar.
+	jump F4
+
+label D4
+La página muestra: "Ingrese el código que le llegó por SMS para confirmar el pago". Al mismo tiempo llega un SMS real de su banco.
+sms_banco: Su código para autorizar la COMPRA por $1.890.000 en GLOBALSHOP es 740215. No lo comparta con nadie.
+- Copia el código en la página sin leer el mensaje completo.
+	jump F6
+- Lee el mensaje: no son $3.900, son $1.890.000. No ingresa el código y llama a la línea oficial del banco para bloquear la tarjeta.
+	jump F5
+
+label F1
+Julián reporta el SMS como spam, lo borra y termina su rutina.
+join sofia right
+sofia: ¿Nos vamos? Mi mamá dijo que hizo arepas.
+leave sofia
+Esa noche, al llegar a la casa, los audífonos ya lo esperan.
+join hernan right
+hernan: Mijo, le dejaron un paquete en la portería. ¡TecnoMarket, dice!
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Pedido en camino"[/b][/color]
+uvardilla: Qué hiciste bien: verificaste en la plataforma oficial donde hiciste la compra, no en el enlace del mensaje.
+uvardilla: Señales que había: remitente con número común, dominio extraño, cobro pequeño y urgencia de 12 horas.
+uvardilla: En la vida real: las transportadoras no cobran reenvíos por enlaces en SMS. Consulta la guía en la página o app oficial, escribiendo tú mismo la dirección.
+jump timeline1/fin_historia
+
+label F2
+sara: Parce, a mí me llegó el mismo ayer y yo no he pedido nada. A mi mamá le vaciaron la tarjeta así.
+julian: ¿En serio? Yo sí estoy esperando un paquete...
+sara: Por eso mismo lo mandan a todo el mundo: a alguno le cuadra.
+Julián borra el SMS, lo reporta como spam y lo comparte en el grupo del gimnasio como advertencia.
+join sofia center
+sofia: Ya lo vi en el grupo del gym. Se lo voy a mandar a mi papá, que le cae a todo.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "El grupo del gym"[/b][/color]
+uvardilla: Qué hiciste bien: consultaste antes de actuar y compartiste la alerta.
+uvardilla: Lo importante: que el mensaje "coincida" con una compra que sí hiciste es casualidad; estos SMS se envían de forma masiva a miles de personas.
+uvardilla: En la vida real: si tienes dudas, no abras el enlace; pregunta y verifica por la fuente oficial.
+jump timeline1/fin_historia
+
+label F3
+Julián cierra la pestaña antes de escribir nada. Borra el SMS y vuelve a su rutina.
+join sofia right
+sofia: ¿Y esa cara?
+julian: Casi me tumban con un mensaje de un paquete. Miré la dirección de la página y no era la de verdad.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Se salvó por la dirección"[/b][/color]
+uvardilla: Qué hiciste bien: revisaste la dirección de la página, una de las señales más confiables.
+uvardilla: Lo importante: abrir el enlace ya fue un riesgo. Hoy no pasó nada, pero algunos sitios intentan instalar software malicioso o rastrear al visitante.
+uvardilla: En la vida real: antes de abrir un enlace, mira el dominio. Si no es exactamente el de la empresa, no entres.
+jump timeline1/fin_historia
+
+label F4
+Julián no pagó, pero ya entregó su nombre, su dirección y su celular.
+Semanas después le llegan mensajes cada vez más personalizados: "Julián, su paquete en la Calle 26 sigue retenido...". Y llamadas de supuestos bancos.
+join marta right
+marta: Mijo, otra vez llamaron a la casa preguntando por usted, que del banco. ¿Qué es lo que pasa?
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Datos expuestos"[/b][/color]
+uvardilla: Qué pasó: te detuviste a tiempo con la tarjeta, pero tus datos personales ahora sirven para ataques más creíbles.
+uvardilla: Señales que había: pedir el CVV para un cobro mínimo fue la última alerta, y la viste.
+uvardilla: En la vida real: desconfía todavía más de los mensajes que te llamen por tu nombre o mencionen tu dirección. No respondas y avisa a tu banco que tus datos pudieron quedar expuestos.
+jump timeline1/fin_historia
+
+label F5
+Julián llama a la línea oficial del banco.
+asesora: Señor Julián, ya bloqueamos la tarjeta. Le confirmo que la compra por $1.890.000 no se autorizó.
+Tendrá que esperar una tarjeta nueva, pero su dinero está a salvo.
+join diana right
+diana: Bien hecho leyendo el mensaje completo, Juli. Así es como roban la mayoría de tarjetas.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Tarjeta bloqueada a tiempo"[/b][/color]
+uvardilla: Qué pasó: entregaste los datos de tu tarjeta, pero leer el SMS del banco te salvó: el monto y el comercio no coincidían con lo que te dijeron.
+uvardilla: Lo importante: el código OTP es la última barrera. Mientras no lo entregues, el atacante no puede completar la compra.
+uvardilla: En la vida real: lee siempre el mensaje completo de un código. Si no corresponde a algo que tú estás haciendo, no lo uses, bloquea la tarjeta por la línea oficial y reporta el intento.
+jump timeline1/fin_historia
+
+label F6
+Treinta segundos después llega otro SMS.
+sms_banco: Compra aprobada por $1.890.000 en GLOBALSHOP.
+La cuenta de Julián, donde tenía la plata del semestre, queda casi en cero.
+join hernan right
+hernan: ¿Cómo así, mijo? ¿Esa era la plata de la matrícula? Llamemos ya al banco.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "La compra que no hizo"[/b][/color]
+uvardilla: Qué pasó: con los datos de tu tarjeta y el código OTP, el atacante hizo una compra que el banco registró como autorizada por ti.
+uvardilla: Dónde se pudo evitar: verificando en la app oficial, cuando pidieron el CVV para $3.900 y leyendo el mensaje del código.
+uvardilla: En la vida real: llama de inmediato a la línea oficial del banco, bloquea la tarjeta, reporta el fraude, pon la denuncia y guarda el SMS como evidencia. Nunca entregues un código OTP.
+jump timeline1/fin_historia

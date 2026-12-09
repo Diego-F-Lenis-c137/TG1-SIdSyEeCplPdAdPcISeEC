@@ -1,13 +1,178 @@
+# Historia 1 — "Sancocho de domingo" (docs/historias_base.md, sección 1)
+# Protagonista: Marta Lucía. Extras: Hernán, Sofía, Andrés, Camila, Gloria, Julián, Diana.
+leave --All--
 [background arg="res://bgnd/univ.jpeg" fade="0.0"]
 join uvardilla left [animation="Fade In Up"]
-uvardilla: Vamos a ver la hitoria de Marta Lucía\:
-[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.0"]
-uvardilla:  Marta Lucía Ríos, 54 años, docente pensionada, vive en Tuluá.
-uvardilla: Su hijo Andrés (26) vive en Cali con su novia Camila, ella le prepara el almuerzo pue vienen a visitarla.
+uvardilla: Vamos a ver la historia de Marta Lucía\: "Sancocho de domingo".
+[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.5"]
+uvardilla: Marta Lucía Ríos, 54 años, docente pensionada, vive en Tuluá.
+uvardilla: Su hijo Andrés, de 26, vive en Cali con su novia Camila. Hoy vienen a almorzar y ella les está preparando un sancocho.
 leave uvardilla [animation="Fade Out"]
+[wait time="0.5"]
+Son las 11:30 a.m. del domingo. Marta pela yuca y plátano en la cocina.
+join hernan right
+hernan: Mija, ¿a qué horas llegan los muchachos? El partido empieza a las dos.
+join marta left
+marta: A la una, Hernán. Y no me vaya a dejar la sala hecha un desorden.
+join sofia center
+sofia: Ma, ya me levanté. Me baño y bajo a ayudarle con el arroz.
+marta: Juemadre, me cogió la tarde con el almuerzo. ¿Será que ya casi llegan?
+leave sofia
+leave hernan
+[background arg="res://bgnd/H1/Gemini_Generated_Image_qsob24qsob24qsob.jpeg" fade="0.5"]
 [wait time="1.0"]
-juemadre, me cogio la tarde con el almuerzo, sera que ya casi llegan?
-[background arg="res://bgnd/H1/Gemini_Generated_Image_qsob24qsob24qsob.jpeg" fade="0.0"]
-[wait time="1.0"]
-ay ahi me escribio, a ver a que horas llega.
-[background fade="0.0"]
+El celular vibra sobre el mesón.
+marta: Ay, ahí me escribieron. A ver a qué horas llega Andrés.
+[background arg="res://bgnd/Gemini_Generated_Image_kua5m7kua5m7kua5.jpeg" fade="0.5"]
+Es un número que no tiene guardado... pero con la foto de perfil de Andrés.
+numero_nuevo: Hola ma, soy Andrés. Se me cayó el celular al agua y me tocó sacar línea nueva. Guarda este número porfa.
+
+label D1
+Marta mira la foto: es Andrés, sin duda. Pero el número no lo conoce.
+- Guarda el número y responde: "Ay mijo, ¿y qué te pasó? ¿Sí vienen hoy?"
+	jump D2A
+- Antes de responder, llama al número de siempre de Andrés.
+	jump D2B
+- Lo deja en visto y sigue cocinando: "ahorita le contesto".
+	Marta sigue picando. A los diez minutos el celular no para de vibrar.
+	numero_nuevo: Ma?? Estás ahí? Es urgente, porfa contéstame.
+	jump D2A
+
+label D2A
+numero_nuevo: Ma, necesito un favor urgente. Tengo que pagar el arriendo antes de las 2 y la app del banco no me abre en este cel nuevo.
+numero_nuevo: ¿Me transfieres $850.000 a la cuenta de Felipe, mi compañero de apto? El lunes te los devuelvo, te lo juro.
+numero_nuevo: Banco Andino · Ahorros · Felipe Salcedo · 4410-2287-19
+Marta tiene el cuchillo en una mano y el celular en la otra. La olla empieza a hervir.
+- Abre la app de Banco Andino y transfiere los $850.000.
+	jump D3A
+- Le escribe: "Mijo, llámame un momentico y lo hago".
+	jump D3B
+- Le pregunta algo que solo Andrés sabría: "¿Cómo se llamaba el perro de la finca del abuelo?"
+	numero_nuevo: Ay ma, no me hagas preguntas ahora, ¡esto es urgente!
+	jump D3B
+
+label D2B
+Marta llama al número de siempre de Andrés. Suena y suena... hasta caer al buzón.
+Mientras tanto, llega un mensaje por el número nuevo.
+numero_nuevo: Ma, necesito un favor urgente. Tengo que pagar el arriendo antes de las 2 y la app del banco no me abre en este cel nuevo.
+numero_nuevo: ¿Me transfieres $850.000 a la cuenta de Felipe, mi compañero de apto? El lunes te los devuelvo, te lo juro.
+marta: [i]Será verdad que se le dañó...[/i]
+- "Por eso no contesta": transfiere los $850.000.
+	jump D3A
+- Le escribe a Camila, la novia de Andrés, a su número de siempre.
+	jump F1
+
+label D3A
+Marta transfiere los $850.000. Cinco minutos después:
+numero_nuevo: Gracias ma, eres la mejor. Oye, el administrador dice que falta el depósito, son $400.000 más. ¿Me ayudas? Es lo último, de verdad.
+- Transfiere los $400.000.
+	jump F4
+- Algo no le cuadra. Llama a Camila a su número de siempre.
+	join camila right
+	camila: ¿Aló? Doña Marta, Andrés está aquí a mi lado manejando, con su celular de siempre. ¿Pasó algo?
+	leave camila
+	jump D4
+
+label D3B
+numero_nuevo: Ma, no puedo hablar, estoy en la portería con el administrador. Porfa hazlo rápido que me cobran multa. Después te explico todo.
+- Por la presión, transfiere los $850.000.
+	Marta transfiere y vuelve a la olla, con un nudo en el estómago.
+	join andres right
+	Esa noche, Andrés la llama desde su número de siempre.
+	andres: ¿Ma? ¿Cuál plata? Yo no le he pedido nada, mi celular está bien.
+	leave andres
+	jump D4
+- Llama a Camila o a su hermana Gloria para confirmar.
+	jump F1
+- No responde más, bloquea el número y lo reporta en WhatsApp.
+	jump F2
+
+label D4
+Marta confirma que no era Andrés. Le tiemblan las manos: la plata ya salió.
+- Llama a la línea oficial de Banco Andino (la del reverso de la tarjeta), reporta el fraude, pone la denuncia y avisa al grupo familiar.
+	jump F3
+- Le da vergüenza: bloquea el número y no le cuenta a nadie.
+	jump F5
+
+label F1
+join camila right
+camila: Doña Marta, Andrés está aquí conmigo manejando, tiene su celular de siempre. ¡Eso es estafa!
+leave camila
+Marta bloquea el número y avisa en el grupo familiar.
+[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.5"]
+A la 1:00 p.m. el sancocho está listo y la familia llega a la mesa.
+join andres leftmost
+join camila left
+join hernan right
+join sofia rightmost
+andres: ¡Ma, qué susto! Menos mal le escribió a Cami.
+hernan: Ahora sí, a almorzar que ya va a empezar el partido.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "El sancocho se sirve a tiempo"[/b][/color]
+uvardilla: Qué hiciste bien: verificaste por un canal distinto y con alguien de confianza antes de mover un peso.
+uvardilla: Señales que había: número nuevo, urgencia con hora límite, cuenta de un tercero y negativa a hablar por llamada.
+uvardilla: En la vida real: si un "familiar" escribe desde un número nuevo y pide plata, confirma llamando a su número de siempre o a alguien cercano. Acuerden en familia una palabra clave para emergencias.
+jump timeline1/fin_historia
+
+label F2
+Marta deja de responder, bloquea el número y lo reporta.
+Luego escribe en el grupo familiar.
+marta: Ojo, alguien está usando la foto de Andrés para pedir plata.
+[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.5"]
+join andres left
+join julian right
+andres: Ma, a mi tía Gloria también le escribieron esta mañana. Menos mal usted avisó.
+julian: Y en mi grupo de la U también están advirtiendo de eso.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Número bloqueado"[/b][/color]
+uvardilla: Qué hiciste bien: cortaste la conversación ante la presión y avisaste a tu familia, que suele ser el siguiente objetivo.
+uvardilla: Señales que había: se negó a llamar, evadió la verificación y apuró la transferencia.
+uvardilla: En la vida real: la urgencia es la herramienta principal del estafador. Si alguien no puede esperar dos minutos a que confirmes, desconfía.
+jump timeline1/fin_historia
+
+label F3
+Marta llama a la línea oficial de Banco Andino.
+asesora: Señora Marta, ya abrimos el caso y bloqueamos los productos involucrados. Como reportó a los pocos minutos, logramos congelar parte del dinero en la cuenta de destino.
+Marta pone la denuncia y escribe en el grupo familiar.
+join diana left
+join hernan right
+diana: Ma, tranquila, eso le puede pasar a cualquiera. Pongamos una palabra clave para emergencias.
+hernan: De acuerdo. Y nadie manda plata sin llamar primero.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Reacción a tiempo"[/b][/color]
+uvardilla: Qué pasó: transferiste sin verificar, pero reaccionaste rápido y por los canales correctos.
+uvardilla: Lo importante: reportar en los primeros minutos aumenta la posibilidad de frenar el dinero, aunque no garantiza recuperarlo.
+uvardilla: En la vida real: 1) llama a la línea oficial de tu banco; 2) pon la denuncia; 3) guarda los pantallazos de la conversación; 4) avisa a tus contactos.
+jump timeline1/fin_historia
+
+label F4
+Marta envía los $400.000. Diez minutos después llega otro mensaje.
+numero_nuevo: Ma, una última cosita...
+[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.5"]
+A la una llegan Andrés y Camila. Cuando Marta le cuenta, ya la pérdida suma $1.250.000.
+join andres left
+join camila right
+andres: Ma... yo nunca le cambié de número. Yo estaba manejando.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "Lo último, de verdad"[/b][/color]
+uvardilla: Qué pasó: cuando un estafador logra el primer pago, siempre pide más.
+uvardilla: Dónde se pudo evitar: al principio, llamando al número de siempre, y en el segundo pedido, que era la señal más clara.
+uvardilla: En la vida real: si ya transferiste y llega un segundo pedido, detente y verifica. Luego llama al banco, pon la denuncia y avisa a tu familia.
+jump timeline1/fin_historia
+
+label F5
+Marta no cuenta nada. Bloquea el número y sigue como si nada.
+Una semana después...
+join gloria center
+gloria: Marta, ¡me robaron! Me escribió "Andrés" desde un número nuevo, con su foto, y le mandé $600.000.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "El silencio"[/b][/color]
+uvardilla: Qué pasó: por no reportar ni avisar, el estafador siguió usando la misma identidad con tu familia.
+uvardilla: Lo importante: caer en una estafa no es motivo de vergüenza; los atacantes son profesionales del engaño. Callar protege al estafador, no a ti.
+uvardilla: En la vida real: reporta al banco, pon la denuncia y avisa a tus contactos aunque te dé pena.
+jump timeline1/fin_historia

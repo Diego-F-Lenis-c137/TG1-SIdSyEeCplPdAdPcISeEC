@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="novel test"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,15 +22,73 @@ Dialogic="*uid://ds2q0uclmolvu"
 [dialogic]
 
 directories/dch_directory={
-"uvardilla": "res://chr/uvardilla.dch"
+"andres": "res://chr/andres.dch",
+"asesora": "res://chr/asesora.dch",
+"camila": "res://chr/camila.dch",
+"correo_ti": "res://chr/correo_ti.dch",
+"diana": "res://chr/diana.dch",
+"gloria": "res://chr/gloria.dch",
+"hernan": "res://chr/hernan.dch",
+"julian": "res://chr/julian.dch",
+"laura": "res://chr/laura.dch",
+"marta": "res://chr/marta.dch",
+"mesa_ti": "res://chr/mesa_ti.dch",
+"natalia": "res://chr/natalia.dch",
+"nubecorreo": "res://chr/nubecorreo.dch",
+"numero_nuevo": "res://chr/numero_nuevo.dch",
+"sara": "res://chr/sara.dch",
+"sms_banco": "res://chr/sms_banco.dch",
+"sms_condor": "res://chr/sms_condor.dch",
+"sofia": "res://chr/sofia.dch",
+"sorteo": "res://chr/sorteo.dch",
+"uvardilla": "res://chr/uvardilla.dch",
+"valentina": "res://chr/valentina.dch"
 }
 directories/dtl_directory={
 "H1": "res://timelines/H1.dtl",
+"H2": "res://timelines/H2.dtl",
+"H3": "res://timelines/H3.dtl",
+"H4": "res://timelines/H4.dtl",
+"H5": "res://timelines/H5.dtl",
 "timeline1": "res://timelines/timeline1.dtl"
 }
 layout/style_directory={}
 layout/style_list=[]
 layout/default_style="Default"
+variables={}
+glossary/default_case_sensitive=true
+text/letter_speed=0.01
+text/initial_text_reveal_skippable=true
+text/text_reveal_skip_delay=0.1
+text/advance_delay=0.1
+text/autoadvance_per_character_delay=0.1
+text/autoadvance_ignored_characters_enabled=true
+choices/autofocus_first=true
+choices/delay=0.2
+choices/reveal_delay=0
+choices/reveal_by_input=false
+save/autosave_delay=60.0
+save/encryption_on_exports_only=true
+animations/join_default_length=0.5
+animations/join_default_wait=true
+animations/leave_default_length=0.5
+animations/leave_default_wait=true
+animations/cross_fade_default_length=0.5
+text/autopauses={}
+audio/channel_defaults={
+"": {
+"audio_bus": "",
+"fade_length": 0.0,
+"loop": false,
+"volume": 0.0
+},
+"music": {
+"audio_bus": "",
+"fade_length": 0.0,
+"loop": true,
+"volume": 0.0
+}
+}
 
 [display]
 

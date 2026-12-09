@@ -1,0 +1,147 @@
+# Historia 5 — "Noche de festival" (docs/historias_base.md, sección 5)
+# Protagonista: Sofía. Personaje de la historia: Laura. Extras: Andrés, Camila, Julián, Marta, Hernán.
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla left [animation="Fade In Up"]
+uvardilla: Vamos a ver la historia de Sofía\: "Noche de festival".
+uvardilla: Sofía Cardona, 19 años, estudia diseño. Hace tres días comentó una publicación de la cuenta oficial @sonoravalle para participar en un sorteo de pases VIP.
+uvardilla: Hoy va al festival con su amiga Laura.
+leave uvardilla [animation="Fade Out"]
+[background arg="res://bgnd/H5/festival.png" fade="0.5"]
+Viernes, 8:40 p.m. Sofía y Laura llevan media hora en la fila del Festival Sonora Valle.
+join sofia left
+join laura right
+laura: ¡Ya casi entramos! Si no nos da frío antes...
+join andres center
+join camila rightmost
+andres: ¡Sofi! Nosotros vamos más adelante en la fila. Nos vemos adentro, cerca de la tarima.
+camila: ¡Y nos tomamos la foto para tu mamá!
+leave andres
+leave camila
+Suena una notificación.
+sorteo: ¡Felicitaciones Sofía! Eres una de las ganadoras de 2 pases VIP + meet & greet con la banda principal.
+sorteo: Para reclamar, confirma tus datos aquí antes de 30 minutos o el premio pasa al siguiente participante: sonoravalle-premios.site/reclamar
+Sofía grita. Laura también.
+laura: ¡¿QUÉ?! ¡Amiga, VIP!
+
+label D1
+- Abre el enlace de inmediato.
+	jump D2A
+- Entra al perfil que le escribió y lo compara con la cuenta oficial @sonoravalle.
+	jump F1
+- Le muestra el mensaje a Laura.
+	laura: ¡Reclámalo ya antes de que se acabe el tiempo!
+	Sofía abre el enlace.
+	jump D2A
+
+label D2A
+La página tiene los colores y el logo del festival. Pide nombre, cédula y celular.
+Debajo aparece un botón: "Inicia sesión con tu Instagram para validar que eres la ganadora". El contador marca 24:13.
+- Escribe su usuario y contraseña de Instagram en la página.
+	jump D3A
+- Llena solo nombre y celular, pero no inicia sesión.
+	jump D3B
+- "¿Por qué me piden la contraseña en una página que no es la app?" Cierra todo.
+	jump F2
+
+label D3A
+La página dice "¡Validado! Te contactaremos".
+Cinco minutos después, Sofía no puede entrar a su cuenta: le cambiaron la contraseña.
+laura: Sofi... mira. Desde tu cuenta están publicando historias.
+[i]"Gané $2.000.000 invirtiendo en cripto, escríbanme y les enseño."[/i]
+- Desde el celular de Laura, abre la app oficial y usa la opción de recuperar la cuenta hackeada. Luego avisa a sus contactos que no respondan.
+	jump F4
+- "Debe ser algo del proceso del premio, ya se arregla." Espera.
+	jump F6
+
+label D3B
+sorteo: ¡Listo Sofía! Solo falta el pago de activación y seguro de manillas VIP: $45.000 por PagoYa a este número.
+sorteo: Apenas pagues, te enviamos el código QR para entrar por la puerta VIP.
+- $45.000 por un pase VIP es una ganga: paga por PagoYa.
+	jump F5
+- "Los premios de verdad no se cobran." No paga, bloquea la cuenta y la reporta.
+	jump F3
+
+label F1
+Sofía compara: la cuenta que le escribió tiene 812 seguidores, fue creada hace 6 días y no tiene la verificación real de la plataforma. El "verificado" es un emoji en el nombre.
+La oficial, @sonoravalle, tiene 120 mil seguidores y una historia fijada: "No contactamos ganadores por mensaje directo. Los ganadores se anuncian en tarima".
+Sofía reporta la cuenta falsa y avisa en el grupo de amigas.
+laura: Uy, qué buena. Yo ya me estaba emocionando.
+join andres center
+andres: (Adentro, cerca de la tarima) ¿Y esa cara de detective, Sofi?
+sofia: Casi me roban con un sorteo falso. Ya lo reporté.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "La cuenta oficial"[/b][/color]
+uvardilla: Qué hiciste bien: comparaste el perfil con la cuenta oficial antes de abrir el enlace.
+uvardilla: Señales que había: nombre de usuario parecido, emoji de verificado falso, pocos seguidores, cuenta nueva y tiempo límite.
+uvardilla: En la vida real: los sorteos legítimos se confirman en la cuenta o página oficial. Revisa siempre la fecha de creación y la verificación real del perfil que te escribe.
+jump timeline1/fin_historia
+
+label F2
+Sofía cierra la página y revisa la cuenta oficial, donde confirma el aviso de fraude. Reporta el perfil falso.
+laura: Uy, sí... yo le habría dado.
+sofia: Ninguna página por fuera de la app tiene por qué pedirme la contraseña.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Se detuvo en la contraseña"[/b][/color]
+uvardilla: Qué hiciste bien: reconociste que ninguna página externa debe pedirte la contraseña de tu red social.
+uvardilla: Lo importante: la emoción del premio y el contador están diseñados para que no pienses.
+uvardilla: En la vida real: si un premio te pide iniciar sesión fuera de la app oficial, es un intento de robo de cuenta.
+jump timeline1/fin_historia
+
+label F3
+Sofía no paga y reporta la cuenta.
+En los días siguientes recibe mensajes y llamadas de "promociones" que la llaman por su nombre: sus datos quedaron en manos del estafador.
+join marta right
+marta: Mija, llamaron a la casa preguntando por "la señorita Sofía Cardona", que ganó otro premio. ¿Usted qué anda inscribiendo?
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Datos expuestos, sin pagar"[/b][/color]
+uvardilla: Qué hiciste bien: te negaste a pagar; un premio real no cobra para entregarse.
+uvardilla: Qué faltó: no entregar el nombre ni el celular en una página que no verificaste.
+uvardilla: En la vida real: desconfía de los mensajes que te contacten después usando tus datos. Bloquea, reporta y no respondas.
+jump timeline1/fin_historia
+
+label F4
+Con el proceso oficial de recuperación, Sofía vuelve a entrar a su cuenta en unos 40 minutos.
+Cambia la contraseña, activa la verificación en dos pasos, borra las publicaciones falsas y publica una historia avisando a sus contactos.
+join julian center
+julian: (Por mensaje) Sofi, ¿usted está bien? Me llegó un mensaje suyo de cripto rarísimo.
+sofia: Me robaron la cuenta, pero ya la recuperé. ¡No le responda a nada de eso!
+Dos amigos alcanzaron a escribirle al estafador, pero no enviaron plata.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Cuenta recuperada"[/b][/color]
+uvardilla: Qué pasó: entregaste tu contraseña, pero actuaste rápido y por el canal oficial de recuperación.
+uvardilla: Lo importante: una cuenta robada se usa para estafar a tus contactos, que confían en ti.
+uvardilla: En la vida real: si pierdes el acceso, usa la recuperación desde la app oficial (no desde enlaces de correos o mensajes), activa la verificación en dos pasos y avisa a tus contactos.
+jump timeline1/fin_historia
+
+label F5
+Sofía paga los $45.000. El código QR nunca llega.
+sorteo: Hubo un error, falta el pago del seguro de $80.000.
+Cuando Sofía deja de responder, la cuenta la bloquea. En la puerta VIP le dicen que su nombre no está en ninguna lista.
+join camila right
+camila: Sofi, vente con nosotros por la entrada general. Mañana le contamos a tu mamá y lo reportamos.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "La manilla que nunca llegó"[/b][/color]
+uvardilla: Qué pasó: pagaste por un premio inexistente. Si hubieras pagado más, el estafador habría seguido inventando cobros.
+uvardilla: Dónde se pudo evitar: revisando el perfil desde el principio y al ver que el "premio" tenía un costo.
+uvardilla: En la vida real: reporta la cuenta en la plataforma, reporta el pago en tu billetera digital (PagoYa) lo antes posible, guarda los pantallazos y pon la denuncia.
+jump timeline1/fin_historia
+
+label F6
+Sofía espera, pero nada se arregla. Al día siguiente el atacante ya cambió el correo y el teléfono de la cuenta.
+Tres de sus seguidores enviaron plata para la "inversión en cripto".
+join hernan right
+hernan: Mija, un amigo suyo me escribió preguntando por una inversión que usted publicó. ¿Eso qué es?
+sofia: No fui yo, papá. Perdí la cuenta... y todas mis fotos.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "La cuenta perdida"[/b][/color]
+uvardilla: Qué pasó: cada minuto sin actuar le dio al atacante tiempo para cambiar los datos de recuperación y usar tu identidad para estafar a otros.
+uvardilla: Dónde se pudo evitar: comparando con la cuenta oficial, no entregando la contraseña e iniciando la recuperación de inmediato.
+uvardilla: En la vida real: si te roban una cuenta, inicia la recuperación oficial ya, avisa a tus contactos por otro medio y reporta la suplantación en la plataforma.
+jump timeline1/fin_historia

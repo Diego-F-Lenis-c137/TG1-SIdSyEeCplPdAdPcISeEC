@@ -1,0 +1,141 @@
+# Historia 3 — "Lunes de cierre" (docs/historias_base.md, sección 3)
+# Protagonista: Diana Carolina. Extras: Julián, Marta, Sofía, Hernán. Personajes de la historia: Mesa de Ayuda TI.
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla left [animation="Fade In Up"]
+uvardilla: Vamos a ver la historia de Diana Carolina\: "Lunes de cierre".
+uvardilla: Diana Carolina Cardona, 31 años, es auxiliar contable en Agroindustrias del Valle S.A.S.
+uvardilla: El correo de la empresa termina en agrovalle.com.co. Tenlo en cuenta.
+leave uvardilla [animation="Fade Out"]
+[background arg="res://bgnd/H3/oficina.png" fade="0.5"]
+Lunes, 3:40 p.m. Diana tiene doce conciliaciones pendientes y su jefe le pidió el informe antes de las 6:00.
+join diana left
+join julian right
+julian: Diana, le traje el almuerzo que le mandó mi mamá. Dice que no se le olvide comer.
+diana: Ay, gracias, Juli. Déjelo ahí que hoy no me paro de este escritorio.
+leave julian
+Entra un correo.
+correo_ti: Asunto: [lb]URGENTE[rb] Su contraseña de NubeCorreo vence hoy. Evite el bloqueo de su cuenta.
+correo_ti: Estimado usuario: su contraseña de NubeCorreo vence hoy a las 5:00 p.m. Para evitar el bloqueo de su cuenta y la pérdida de sus correos, haga clic en el botón y confirme su contraseña actual.
+correo_ti: [lb] Mantener mi contraseña actual [rb] · Mesa de Ayuda TI, Agroindustrias del Valle
+
+label D1
+- No tiene tiempo para un bloqueo: hace clic en el botón.
+	jump D2A
+- Pasa el cursor sobre el botón y revisa el remitente.
+	jump D2B
+- Le escribe a la mesa de ayuda por ChatEquipo (el chat interno) para preguntar si el correo es real.
+	jump F1
+
+label D2A
+Se abre una página idéntica a la de NubeCorreo, con el logo de la empresa. Pide correo y contraseña.
+En la barra del navegador dice: agrova11e-it.com/nubecorreo/login
+- Escribe su correo y su contraseña.
+	jump D3A
+- Nota que la dirección no es la de la empresa, cierra la pestaña y reporta el correo a TI.
+	jump F3
+
+label D2B
+Al revisar, Diana nota que el remitente es agrova11e-it.com, no agrovalle.com.co. Y el botón lleva a ese mismo dominio extraño.
+diana: [i]Agrova-uno-uno-e... ¡Eso no es de la empresa![/i]
+- Usa el botón "Reportar phishing" del correo y avisa a TI por ChatEquipo.
+	jump F1
+- Lo borra sin decirle a nadie y sigue con sus conciliaciones.
+	jump F2
+
+label D3A
+La página muestra "Contraseña confirmada" y la manda a su bandeja real. Parece que no pasó nada.
+Veinte minutos después llega una alerta oficial.
+nubecorreo: Nuevo inicio de sesión en su cuenta desde un dispositivo desconocido (Windows · ubicación: fuera de Colombia).
+- "Debe ser por la actualización de la contraseña": ignora la alerta.
+	jump F6
+- Avisa de inmediato a TI y cambia su contraseña desde el portal oficial de la empresa.
+	jump D4
+
+label D4
+TI cierra todas las sesiones abiertas y revisa la cuenta.
+mesa_ti: Diana, una pregunta importante: ¿usas esta misma contraseña en otros servicios?
+Diana lo piensa: es la misma de su banca personal y de sus redes sociales.
+- Cambia también esas contraseñas, usa una distinta para cada servicio y activa la verificación en dos pasos.
+	jump F4
+- "Solo cambio la del trabajo; las otras no tienen nada que ver."
+	jump F5
+
+label F1
+mesa_ti: Gracias por avisar, Diana. Es phishing: ya bloqueamos el dominio falso para toda la empresa.
+Una hora después, TI envía una alerta general: una colaboradora lo reportó a tiempo. Tres compañeros habían recibido el mismo correo.
+Diana entrega el informe a las 5:50 p.m. Afuera la espera Julián en la moto.
+join julian right
+julian: ¿Lista? Mi papá dice que hoy hay partido y no quiere comer solo.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Reporte a tiempo"[/b][/color]
+uvardilla: Qué hiciste bien: verificaste por un canal interno y reportaste, lo que protegió a toda la organización.
+uvardilla: Señales que había: dominio falso con "1" en vez de "l", saludo genérico, urgencia y un botón que pedía la contraseña.
+uvardilla: En la vida real: ningún área de TI legítima te pide "confirmar" tu contraseña desde un enlace. Ante la duda, pregunta por el canal oficial y usa el botón de reportar.
+jump timeline1/fin_historia
+
+label F2
+Diana se salvó, pero al día siguiente Felipe, de tesorería, cae con el mismo correo.
+TI se entera dos días después, cuando ya se había enviado una factura falsa desde la cuenta de Felipe.
+diana: [i]Yo lo vi primero... si lo hubiera reportado.[/i]
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Segura, pero sola"[/b][/color]
+uvardilla: Qué hiciste bien: detectaste el engaño revisando el remitente y el enlace.
+uvardilla: Qué faltó: reportarlo. Los ataques a empresas llegan a muchas personas a la vez, y tu reporte habría permitido bloquearlo para todos.
+uvardilla: En la vida real: borrar protege a una persona; reportar protege a la organización.
+jump timeline1/fin_historia
+
+label F3
+Diana cierra la página sin escribir nada y reporta el correo.
+mesa_ti: Gracias, Diana. Para la próxima, pasa el cursor sobre los enlaces antes de hacer clic.
+leave --All--
+join uvardilla center
+uvardilla: [color=#4caf50][b]Final seguro: "Cerró la pestaña"[/b][/color]
+uvardilla: Qué hiciste bien: revisaste la dirección de la página antes de escribir tu contraseña y reportaste.
+uvardilla: Lo importante: el clic ya fue un riesgo; algunas páginas maliciosas no necesitan que escribas nada para causar daño.
+uvardilla: En la vida real: revisa el remitente y el destino del enlace antes de hacer clic, sobre todo cuando el correo tiene urgencia.
+jump timeline1/fin_historia
+
+label F4
+mesa_ti: El atacante alcanzó a entrar, pero no envió correos. Con el cambio de contraseña ya perdió el acceso.
+Esa noche, en la casa, Diana cambia todas sus contraseñas.
+join sofia right
+sofia: Diana, venga le ayudo a activar la verificación en dos pasos. Yo ya la tengo en todo.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Recuperación completa"[/b][/color]
+uvardilla: Qué pasó: entregaste tu contraseña, pero reaccionaste a la alerta y cerraste todas las puertas.
+uvardilla: Lo importante: reutilizar una contraseña convierte un solo robo en el acceso a todas tus cuentas.
+uvardilla: En la vida real: usa contraseñas distintas por servicio (un gestor de contraseñas ayuda), activa la verificación en dos pasos y nunca ignores una alerta de inicio de sesión desconocido.
+jump timeline1/fin_historia
+
+label F5
+La cuenta del trabajo queda segura. Tres semanas después, alguien intenta entrar a la banca personal de Diana con la contraseña de siempre.
+Por suerte, el banco pedía un segundo factor. Pero su red social sí fue tomada.
+join sofia right
+sofia: Diana, ¿por qué está publicando cosas de cripto en su perfil? Mi mamá ya me preguntó.
+leave --All--
+join uvardilla center
+uvardilla: [color=#f5c242][b]Final recuperado: "Recuperación a medias"[/b][/color]
+uvardilla: Qué pasó: los atacantes prueban las contraseñas robadas en otros servicios.
+uvardilla: Lo importante: cambiar solo una contraseña deja abiertas las demás cuentas que la comparten.
+uvardilla: En la vida real: si te roban una contraseña, cámbiala en todos los servicios donde la uses y activa la verificación en dos pasos.
+jump timeline1/fin_historia
+
+label F6
+Desde la cuenta de Diana, diana.cardona@agrovalle.com.co, el atacante le escribe a un proveedor habitual.
+[i]"Por cambio de banco, le pedimos realizar los próximos pagos a esta nueva cuenta."[/i]
+Responde con una factura con los datos bancarios modificados. Tesorería paga $14.500.000 a la cuenta del atacante.
+TI lo descubre una semana después.
+join hernan right
+hernan: Mija, ¿y eso fue con su correo? Pero si usted no hizo nada...
+diana: Sí hice, papá. Le di la contraseña a una página falsa e ignoré la alerta.
+leave --All--
+join uvardilla center
+uvardilla: [color=#e53935][b]Final comprometido: "La factura del proveedor"[/b][/color]
+uvardilla: Qué pasó: con tu cuenta corporativa, el atacante se hizo pasar por ti ante clientes y proveedores, que confiaban en tu correo.
+uvardilla: Dónde se pudo evitar: revisando el remitente, mirando la dirección de la página y reaccionando a la alerta.
+uvardilla: En la vida real: una alerta de inicio de sesión desconocido es una emergencia; avisa a TI de inmediato. En empresas, cualquier cambio de cuenta bancaria se confirma por teléfono con un contacto conocido.
+jump timeline1/fin_historia
