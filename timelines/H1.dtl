@@ -1,0 +1,13 @@
+[background arg="res://bgnd/univ.jpeg" fade="0.0"]
+join uvardilla left [animation="Fade In Up"]
+uvardilla: Vamos a ver la hitoria de Marta Lucía\:
+[background arg="res://bgnd/H1/Gemini_Generated_Image_hk4siwhk4siwhk4s.jpeg" fade="0.0"]
+uvardilla:  Marta Lucía Ríos, 54 años, docente pensionada, vive en Tuluá.
+uvardilla: Su hijo Andrés (26) vive en Cali con su novia Camila, ella le prepara el almuerzo pue vienen a visitarla.
+leave uvardilla [animation="Fade Out"]
+[wait time="1.0"]
+juemadre, me cogio la tarde con el almuerzo, sera que ya casi llegan?
+[background arg="res://bgnd/H1/Gemini_Generated_Image_qsob24qsob24qsob.jpeg" fade="0.0"]
+[wait time="1.0"]
+ay ahi me escribio, a ver a que horas llega.
+[background fade="0.0"]

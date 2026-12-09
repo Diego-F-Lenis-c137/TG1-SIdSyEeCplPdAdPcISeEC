@@ -1,0 +1,14 @@
+[background arg="res://bgnd/Gemini_Generated_Image_fj4subfj4subfj4s.jpeg" fade="0.0"]
+join uvardilla center
+hi, welcome
+this is a tool for learning about cibersec in a fun way
+well start your tutorial soon
+have fun!
+- ver tutorial | [if true == true]
+	[background arg="res://bgnd/Gemini_Generated_Image_jrfxr5jrfxr5jrfx.jpeg" fade="0.0"]
+	leave uvardilla
+	[wait_input]
+- ya he jugado antes
+	[background arg="res://bgnd/Gemini_Generated_Image_k89w0dk89w0dk89w.jpeg" fade="0.0"]
+	leave uvardilla
+	[wait_input]
