@@ -74,7 +74,8 @@ uvardilla: [color=#4caf50][b]Final seguro: "Pedido en camino"[/b][/color]
 uvardilla: Qué hiciste bien: verificaste en la plataforma oficial donde hiciste la compra, no en el enlace del mensaje.
 uvardilla: Señales que había: remitente con número común, dominio extraño, cobro pequeño y urgencia de 12 horas.
 uvardilla: En la vida real: las transportadoras no cobran reenvíos por enlaces en SMS. Consulta la guía en la página o app oficial, escribiendo tú mismo la dirección.
-jump timeline1/fin_historia
+set {ultimo_final} = "F1"
+jump resumen
 
 label F2
 sara: Parce, a mí me llegó el mismo ayer y yo no he pedido nada. A mi mamá le vaciaron la tarjeta así.
@@ -89,7 +90,8 @@ uvardilla: [color=#4caf50][b]Final seguro: "El grupo del gym"[/b][/color]
 uvardilla: Qué hiciste bien: consultaste antes de actuar y compartiste la alerta.
 uvardilla: Lo importante: que el mensaje "coincida" con una compra que sí hiciste es casualidad; estos SMS se envían de forma masiva a miles de personas.
 uvardilla: En la vida real: si tienes dudas, no abras el enlace; pregunta y verifica por la fuente oficial.
-jump timeline1/fin_historia
+set {ultimo_final} = "F2"
+jump resumen
 
 label F3
 Julián cierra la pestaña antes de escribir nada. Borra el SMS y vuelve a su rutina.
@@ -102,7 +104,8 @@ uvardilla: [color=#4caf50][b]Final seguro: "Se salvó por la dirección"[/b][/co
 uvardilla: Qué hiciste bien: revisaste la dirección de la página, una de las señales más confiables.
 uvardilla: Lo importante: abrir el enlace ya fue un riesgo. Hoy no pasó nada, pero algunos sitios intentan instalar software malicioso o rastrear al visitante.
 uvardilla: En la vida real: antes de abrir un enlace, mira el dominio. Si no es exactamente el de la empresa, no entres.
-jump timeline1/fin_historia
+set {ultimo_final} = "F3"
+jump resumen
 
 label F4
 Julián no pagó, pero ya entregó su nombre, su dirección y su celular.
@@ -115,7 +118,8 @@ uvardilla: [color=#f5c242][b]Final recuperado: "Datos expuestos"[/b][/color]
 uvardilla: Qué pasó: te detuviste a tiempo con la tarjeta, pero tus datos personales ahora sirven para ataques más creíbles.
 uvardilla: Señales que había: pedir el CVV para un cobro mínimo fue la última alerta, y la viste.
 uvardilla: En la vida real: desconfía todavía más de los mensajes que te llamen por tu nombre o mencionen tu dirección. No respondas y avisa a tu banco que tus datos pudieron quedar expuestos.
-jump timeline1/fin_historia
+set {ultimo_final} = "F4"
+jump resumen
 
 label F5
 Julián llama a la línea oficial del banco.
@@ -129,7 +133,8 @@ uvardilla: [color=#f5c242][b]Final recuperado: "Tarjeta bloqueada a tiempo"[/b][
 uvardilla: Qué pasó: entregaste los datos de tu tarjeta, pero leer el SMS del banco te salvó: el monto y el comercio no coincidían con lo que te dijeron.
 uvardilla: Lo importante: el código OTP es la última barrera. Mientras no lo entregues, el atacante no puede completar la compra.
 uvardilla: En la vida real: lee siempre el mensaje completo de un código. Si no corresponde a algo que tú estás haciendo, no lo uses, bloquea la tarjeta por la línea oficial y reporta el intento.
-jump timeline1/fin_historia
+set {ultimo_final} = "F5"
+jump resumen
 
 label F6
 Treinta segundos después llega otro SMS.
@@ -143,4 +148,37 @@ uvardilla: [color=#e53935][b]Final comprometido: "La compra que no hizo"[/b][/co
 uvardilla: Qué pasó: con los datos de tu tarjeta y el código OTP, el atacante hizo una compra que el banco registró como autorizada por ti.
 uvardilla: Dónde se pudo evitar: verificando en la app oficial, cuando pidieron el CVV para $3.900 y leyendo el mensaje del código.
 uvardilla: En la vida real: llama de inmediato a la línea oficial del banco, bloquea la tarjeta, reporta el fraude, pon la denuncia y guarda el SMS como evidencia. Nunca entregues un código OTP.
-jump timeline1/fin_historia
+set {ultimo_final} = "F6"
+jump resumen
+
+label resumen
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.5"]
+join uvardilla center
+uvardilla: Ahora mira qué habría pasado si hubieras tomado otros caminos.
+if {ultimo_final} != "F1":
+	uvardilla: [color=#4caf50][b]Final seguro: "Pedido en camino"[/b][/color]
+	uvardilla: Julián abre la app de TecnoMarket, ve que su pedido va en reparto sin novedades y reporta el SMS como spam. Esa noche los audífonos ya lo esperan en la portería.
+if {ultimo_final} != "F2":
+	uvardilla: [color=#4caf50][b]Final seguro: "El grupo del gym"[/b][/color]
+	uvardilla: Julián le muestra el SMS a Sara, que ya recibió el mismo mensaje sin haber pedido nada. Lo borran, lo comparten en el grupo del gimnasio y avisan a los demás.
+if {ultimo_final} != "F3":
+	uvardilla: [color=#4caf50][b]Final seguro: "Se salvó por la dirección"[/b][/color]
+	uvardilla: Julián abre el enlace, pero se fija en que la dirección de la página no es la oficial y la cierra sin escribir nada. No pasó nada, aunque abrir el enlace ya fue un riesgo.
+if {ultimo_final} != "F4":
+	uvardilla: [color=#f5c242][b]Final recuperado: "Datos expuestos"[/b][/color]
+	uvardilla: Julián llena el formulario, pero duda cuando le piden los datos de la tarjeta para cobrarle $3.900 y cierra la página. Su plata queda a salvo, pero después le llegan mensajes y llamadas cada vez más personalizados.
+if {ultimo_final} != "F5":
+	uvardilla: [color=#f5c242][b]Final recuperado: "Tarjeta bloqueada a tiempo"[/b][/color]
+	uvardilla: Julián da los datos de su tarjeta, pero lee el SMS del banco completo y ve que son $1.890.000. No ingresa el código, llama a la línea oficial y bloquea la tarjeta antes de perder plata.
+if {ultimo_final} != "F6":
+	uvardilla: [color=#e53935][b]Final comprometido: "La compra que no hizo"[/b][/color]
+	uvardilla: Julián da los datos de su tarjeta y copia el código del banco sin leer el mensaje completo. El atacante aprueba la compra de $1.890.000 y la cuenta con la plata del semestre queda casi en cero.
+uvardilla: Recuerda: verifica por otro canal, desconfía de la urgencia y nunca entregues códigos ni contraseñas.
+uvardilla: ¿Qué quieres hacer ahora?
+- Volver a empezar esta historia
+	jump H2/
+- Elegir otra historia
+	jump timeline1/menu
+- Salir
+	jump timeline1/salir

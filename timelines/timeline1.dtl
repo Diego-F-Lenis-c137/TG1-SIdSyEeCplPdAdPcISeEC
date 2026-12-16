@@ -1,5 +1,6 @@
 # Flujo principal: bienvenida, tutorial, menú de historias y cierre.
-# Cada historia (H1..H5) termina con "jump timeline1/fin_historia".
+# Cada historia (H1..H5) termina en su propio "label resumen": muestra los otros finales
+# y ofrece reiniciar la historia, volver a "menu" o ir a "salir".
 [background arg="res://bgnd/univ.jpeg" fade="0.0"]
 join uvardilla center [animation="Fade In Up"]
 uvardilla: ¡Hola! Bienvenido. Soy Uvardilla.
@@ -60,17 +61,6 @@ uvardilla: ¿Qué historia quieres jugar?
 	jump H4/
 - Historia 5 · Noche de festival (Sofía)
 	jump H5/
-- Salir
-	jump salir
-
-label fin_historia
-leave --All--
-[background arg="res://bgnd/univ.jpeg" fade="0.5"]
-join uvardilla center
-uvardilla: Recuerda: verifica por otro canal, desconfía de la urgencia y nunca entregues códigos ni contraseñas.
-uvardilla: ¿Qué quieres hacer ahora?
-- Jugar otra historia (o probar otro camino)
-	jump menu
 - Salir
 	jump salir
 
