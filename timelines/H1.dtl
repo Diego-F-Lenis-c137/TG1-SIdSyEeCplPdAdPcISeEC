@@ -113,7 +113,8 @@ uvardilla: [color=#4caf50][b]Final seguro: "El sancocho se sirve a tiempo"[/b][/
 uvardilla: Qué hiciste bien: verificaste por un canal distinto y con alguien de confianza antes de mover un peso.
 uvardilla: Señales que había: número nuevo, urgencia con hora límite, cuenta de un tercero y negativa a hablar por llamada.
 uvardilla: En la vida real: si un "familiar" escribe desde un número nuevo y pide plata, confirma llamando a su número de siempre o a alguien cercano. Acuerden en familia una palabra clave para emergencias.
-jump timeline1/fin_historia
+set {ultimo_final} = "F1"
+jump resumen
 
 label F2
 Marta deja de responder, bloquea el número y lo reporta.
@@ -130,7 +131,8 @@ uvardilla: [color=#4caf50][b]Final seguro: "Número bloqueado"[/b][/color]
 uvardilla: Qué hiciste bien: cortaste la conversación ante la presión y avisaste a tu familia, que suele ser el siguiente objetivo.
 uvardilla: Señales que había: se negó a llamar, evadió la verificación y apuró la transferencia.
 uvardilla: En la vida real: la urgencia es la herramienta principal del estafador. Si alguien no puede esperar dos minutos a que confirmes, desconfía.
-jump timeline1/fin_historia
+set {ultimo_final} = "F2"
+jump resumen
 
 label F3
 Marta llama a la línea oficial de Banco Andino.
@@ -146,7 +148,8 @@ uvardilla: [color=#f5c242][b]Final recuperado: "Reacción a tiempo"[/b][/color]
 uvardilla: Qué pasó: transferiste sin verificar, pero reaccionaste rápido y por los canales correctos.
 uvardilla: Lo importante: reportar en los primeros minutos aumenta la posibilidad de frenar el dinero, aunque no garantiza recuperarlo.
 uvardilla: En la vida real: 1) llama a la línea oficial de tu banco; 2) pon la denuncia; 3) guarda los pantallazos de la conversación; 4) avisa a tus contactos.
-jump timeline1/fin_historia
+set {ultimo_final} = "F3"
+jump resumen
 
 label F4
 Marta envía los $400.000. Diez minutos después llega otro mensaje.
@@ -162,7 +165,8 @@ uvardilla: [color=#e53935][b]Final comprometido: "Lo último, de verdad"[/b][/co
 uvardilla: Qué pasó: cuando un estafador logra el primer pago, siempre pide más.
 uvardilla: Dónde se pudo evitar: al principio, llamando al número de siempre, y en el segundo pedido, que era la señal más clara.
 uvardilla: En la vida real: si ya transferiste y llega un segundo pedido, detente y verifica. Luego llama al banco, pon la denuncia y avisa a tu familia.
-jump timeline1/fin_historia
+set {ultimo_final} = "F4"
+jump resumen
 
 label F5
 Marta no cuenta nada. Bloquea el número y sigue como si nada.
@@ -175,4 +179,34 @@ uvardilla: [color=#e53935][b]Final comprometido: "El silencio"[/b][/color]
 uvardilla: Qué pasó: por no reportar ni avisar, el estafador siguió usando la misma identidad con tu familia.
 uvardilla: Lo importante: caer en una estafa no es motivo de vergüenza; los atacantes son profesionales del engaño. Callar protege al estafador, no a ti.
 uvardilla: En la vida real: reporta al banco, pon la denuncia y avisa a tus contactos aunque te dé pena.
-jump timeline1/fin_historia
+set {ultimo_final} = "F5"
+jump resumen
+
+label resumen
+leave --All--
+[background arg="res://bgnd/univ.jpeg" fade="0.5"]
+join uvardilla center
+uvardilla: Ahora mira qué habría pasado si hubieras tomado otros caminos.
+if {ultimo_final} != "F1":
+	uvardilla: [color=#4caf50][b]Final seguro: "El sancocho se sirve a tiempo"[/b][/color]
+	uvardilla: Marta no transfiere nada y verifica por otro canal, escribiéndole o llamando a Camila o a Gloria. Camila le confirma que Andrés está manejando con su celular de siempre, y la familia almuerza tranquila.
+if {ultimo_final} != "F2":
+	uvardilla: [color=#4caf50][b]Final seguro: "Número bloqueado"[/b][/color]
+	uvardilla: Marta se resiste a la presión, bloquea el número, lo reporta y avisa en el grupo familiar. Resulta que a su hermana Gloria también le habían escrito, y avisar a tiempo protegió a toda la familia.
+if {ultimo_final} != "F3":
+	uvardilla: [color=#f5c242][b]Final recuperado: "Reacción a tiempo"[/b][/color]
+	uvardilla: Marta transfiere los $850.000, pero duda, confirma con Camila o Andrés y llama a la línea oficial del banco. Reportar en los primeros minutos permitió congelar parte del dinero, aunque no garantiza recuperarlo todo.
+if {ultimo_final} != "F4":
+	uvardilla: [color=#e53935][b]Final comprometido: "Lo último, de verdad"[/b][/color]
+	uvardilla: Marta transfiere los $850.000 y, cuando le piden $400.000 más, también los envía. Pierde $1.250.000 porque el estafador siempre pide más después del primer pago.
+if {ultimo_final} != "F5":
+	uvardilla: [color=#e53935][b]Final comprometido: "El silencio"[/b][/color]
+	uvardilla: Marta se da cuenta de que no era Andrés, pero por vergüenza bloquea el número y no le cuenta a nadie. Una semana después a Gloria le roban $600.000 con el mismo engaño, porque callar protege al estafador.
+uvardilla: Recuerda\: verifica por otro canal, desconfía de la urgencia y nunca entregues códigos ni contraseñas.
+uvardilla: ¿Qué quieres hacer ahora?
+- Volver a empezar esta historia
+	jump H1/
+- Elegir otra historia
+	jump timeline1/menu
+- Salir
+	jump timeline1/salir
